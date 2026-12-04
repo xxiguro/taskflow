@@ -1,7 +1,9 @@
 # TaskFlow
 Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarlas como completadas, eliminarlas y filtrar la lista. Los datos se guardan en el almacenamiento local del navegador.
 ## Enlaces
-- **Aplicación desplegada:** [Abrir TaskFlow](https://taskflow-xxiguro-4cffppo1t-corner-studios1.vercel.app/)
+- **Aplicación desplegada:** [Abrir TaskFlow](https://taskflow-xxiguro.vercel.app/)
+
+
 - **Repositorio:** [github.com/xxiguro/taskflow](https://github.com/xxiguro/taskflow)
 > Si el repositorio continúa privado, solo podrán verlo las personas con acceso concedido.
 ## Funcionalidades
