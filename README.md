@@ -16,7 +16,8 @@ Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarla
 - Diseño adaptable a pantallas pequeñas.
 ## Tecnologías
 - HTML5
-- CSS3 (Grid, variables CSS y media query)
+- CSS3 (Flexbox, variables CSS y media query)
+
 - JavaScript (DOM, eventos y `localStorage`)
 ## Ejecutar en local
 1. Clona el repositorio:
