@@ -88,6 +88,6 @@ El archivo `claude.js` es anterior y no cuenta en esta comparación, porque lo e
 - Una corrección buena puede venir con una explicación equivocada, como pasó con `countPending`. Hay que comprobar las dos cosas.
 - Superar las comprobaciones no garantiza que el código sea perfecto: los dos casos límite aparecieron después.
 
-**Limitaciones:** es una sola prueba con cada asistente. Además, los ejercicios los preparó y corrigió Claude, lo que puede favorecerle.
+**Limitaciones:** es una sola prueba con cada asistente. El modelo GPT-6 se anotó a mano. En pruebas posteriores, ChatGPT se usaba sin iniciar sesión e indicaba "modelo básico", así que puede que la comparación no sea entre modelos del mismo nivel. Además, los ejercicios los preparó y corrigió Claude, lo que puede favorecerle.
 
 **Opinión personal:** usaría Claude tanto para aprender como para programar, porque sus explicaciones me parecieron más interactivas y precisas.

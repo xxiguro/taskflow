@@ -1,6 +1,6 @@
 # Experimento: resolver un problema con IA y sin IA
 
-**Estado:** solo está hecha la solución con IA. La solución sin IA no se ha realizado, así que todavía no hay comparación.
+**Estado:** la solución con IA está hecha. Sin IA no se llegó a escribir una solución.
 
 ## Problema
 
@@ -14,7 +14,7 @@ Algunas tareas dependen de otras: no se puede "enviar el informe" antes de "escr
 
 ## Paso 1: sin IA
 
-Hazlo primero, sin mirar `ejercicios/respuestas/claude.js`. Pon un límite de 45 minutos y guarda lo que tengas en `ejercicios/respuestas/sin-ia.js`, terminando con `module.exports = { orderByDependencies };`.
+Se preparó el archivo con la función vacía, pero no se supo por dónde empezar y, con la entrega encima, no se escribió código. Para intentarlo más adelante, guarda la solución en `ejercicios/respuestas/sin-ia.js`, terminando con `module.exports = { orderByDependencies };`, y compruébala:
 
 ```bash
 node docs/ai/ejercicios/comprobar.js docs/ai/ejercicios/respuestas/sin-ia.js
@@ -28,11 +28,13 @@ Copia el enunciado de arriba en un asistente y comprueba la respuesta igual. La 
 
 | | Sin IA | Con IA (Claude Opus 5.6) |
 |---|---|---|
-| Tiempo | Sin hacer | No medido |
-| Comprobaciones superadas (de 6) | Sin hacer | 6 |
+| Tiempo | Unos minutos, sin escribir código | No medido |
+| Comprobaciones superadas (de 6) | Ninguna: no hay solución | 6 |
 
 Claude escribió también las comprobaciones, así que su 6 de 6 no es una prueba independiente.
 
 ## Conclusión
 
-No se puede concluir nada sobre trabajar con o sin IA hasta hacer la parte manual. Lo que sí se ha comprobado es que la solución de Claude cumple los 6 casos del enunciado.
+La IA resolvió un problema que no se sabía empezar a mano. Eso es una ventaja y también un riesgo: se puede entregar código que funciona sin haber aprendido a hacerlo. No es una comparación de tiempos, porque la parte manual no se completó.
+
+La parte más difícil sin IA fue el primer paso: convertir el enunciado en un plan.

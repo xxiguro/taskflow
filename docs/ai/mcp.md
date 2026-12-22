@@ -1,6 +1,6 @@
 # Servidores MCP
 
-**Estado:** configuración escrita para Cursor y VS Code. No se ha activado ni se han hecho las consultas, porque se agotó el límite semanal de Cursor.
+**Estado:** servidor `filesystem` activado en VS Code y tres consultas hechas con Copilot el 22/12/2026. No se probó en Cursor porque se había agotado su límite semanal.
 
 MCP (Model Context Protocol) es un protocolo para que un asistente use herramientas externas, como leer archivos o consultar GitHub.
 
@@ -40,12 +40,16 @@ Añade este servidor al archivo global `~/.cursor/mcp.json`, no al del proyecto:
 
 ## Consultas
 
-La respuesta esperada sale de revisar el repositorio el 22/12/2026. Sirve para saber si el asistente acierta.
+Prompt usado en Copilot, en modo Agent:
 
-| Consulta | Respuesta esperada | Resultado |
+> Usa las herramientas del servidor MCP filesystem para leer los archivos. No modifiques nada. Responde: (...) Al final, di qué herramientas de MCP has usado.
+
+| Consulta | Respuesta de Copilot | ¿Correcta? |
 |---|---|---|
-| Usa el servidor filesystem. ¿Qué funciones y constantes de tasks.js no usa script.js directamente? | `normalizeText`, `createId` y `MAX_TEXT_LENGTH` | Sin hacer |
-| Usa el servidor filesystem. ¿Qué datos de una tarea se guardan y qué pasa si localStorage está dañado? | `id`, `text`, `completed`, `priority` y `createdAt`. Se descarta lo que no sea válido | Sin hacer |
-| Usa el servidor filesystem. ¿Qué funciones de tasks.js no tienen una prueba directa? | `normalizeText`, `createId` y `toPriority` | Sin hacer |
-| Usa el servidor github. ¿Qué pull requests se han fusionado en main? | Los números 1 a 4 | Sin hacer |
-| Usa el servidor github. ¿Qué rama tiene un commit que no estaba en main? | `feature/tailwind`, con la primera versión de `docs/ai` | Sin hacer |
+| ¿Qué funciones y constantes de tasks.js no usa script.js directamente? | `normalizeText`, `createId`, `localToday` y `MAX_TEXT_LENGTH` | Sí |
+| ¿Qué datos de una tarea se guardan y qué pasa si localStorage está dañado? | `id`, `text`, `completed`, `priority`, `createdAt` y `dueDate`. Si los datos están dañados se empieza con una lista vacía, y los elementos no válidos se descartan | Sí |
+| ¿Qué funciones de tasks.js no tienen una prueba directa? | `normalizeText`, `createId`, `toPriority` y `localToday` | Sí |
+
+Las respuestas se compararon con el código. Copilot tardó 13 segundos y usó `read_text_file` para leer `tasks.js`, `script.js` y `tests/tasks.test.js`. Pidió permiso antes de leer cada archivo y no modificó ninguno.
+
+El servidor de GitHub no se activó.

@@ -28,4 +28,4 @@ Pedí que se revisara el contenido de `style.css`. Después comprobé el archivo
 4. Probar en el navegador y con `node --test`.
 5. Hacer commit, push y pull request.
 
-Los resultados están en [cursor.md](cursor.md). El servidor MCP está configurado, pero no se ha activado ([mcp.md](mcp.md)).
+Los resultados están en [cursor.md](cursor.md). Las consultas con el servidor MCP están en [mcp.md](mcp.md).

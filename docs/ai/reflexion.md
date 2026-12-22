@@ -13,6 +13,7 @@
 - **Explicaciones equivocadas.** ChatGPT corrigió bien `countPending`, pero explicó mal qué devolvía. Una solución correcta no garantiza una explicación correcta.
 - **Acciones no pedidas.** Cursor quiso abrir un servidor local y dejó un archivo temporal en el proyecto.
 - **Dependencia del servicio.** El límite semanal de Cursor se agotó a mitad del trabajo y hubo que cambiar de herramienta.
+- **Aprender menos.** En el experimento, la IA resolvió un problema que no se supo empezar sin ella ([experimentos.md](experimentos.md)).
 - **Código que no se entiende.** La IA puede escribir en poco tiempo más código del que da tiempo a revisar. Si no se sabe explicar, tampoco se sabrá arreglar.
 - **Privacidad y permisos.** Un servidor MCP puede leer y modificar archivos. Conviene darle solo la carpeta necesaria y no guardar tokens en el repositorio.
 - **Pruebas que no son independientes.** Si la misma IA escribe el código y las pruebas, puede repetir el mismo error en los dos sitios.
@@ -32,6 +33,6 @@ Los dos resolvieron su tarea a la primera. Copilot trabajó en más archivos, en
 ## Qué ha quedado sin hacer
 
 - La edición inline en Cursor. Se practicó en VS Code con Copilot.
-- Las consultas con el servidor MCP, que está configurado pero no activado.
+- El servidor MCP en Cursor y el de GitHub. El de archivos sí se probó en VS Code.
 - La solución sin IA del experimento.
-- Ejecutar los prompts de rol y few-shot.
+- Las mejoras de accesibilidad que encontró Copilot.

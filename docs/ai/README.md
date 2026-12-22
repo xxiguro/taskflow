@@ -34,7 +34,7 @@ El 22/12/2026, Claude (Opus 5.6) escribió el refactor de `tasks.js` y `script.j
 | [comparativa.md](comparativa.md) | Tres pruebas con ChatGPT y Claude | |
 | [flujo-trabajo.md](flujo-trabajo.md) | Proceso seguido | |
 | [cursor.md](cursor.md) | Dos prácticas con Cursor y dos con Copilot | Edición inline en Cursor (se hizo en Copilot) |
-| [mcp.md](mcp.md) | Configuración | Activarlo y hacer las consultas |
-| [prompts.md](prompts.md) | Prompts usados y dos técnicas probadas | Ejecutar los de rol y few-shot |
+| [mcp.md](mcp.md) | Servidor de archivos y tres consultas en VS Code | Probarlo en Cursor |
+| [prompts.md](prompts.md) | Rol, few-shot, plan previo y cambio limitado | |
 | [experimentos.md](experimentos.md) | Solución con IA | Solución sin IA |
 | [reflexion.md](reflexion.md) | Beneficios, riesgos y reglas | |
