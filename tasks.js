@@ -3,11 +3,14 @@
  * Al estar separada de script.js se puede probar con Node: node --test
  */
 
+/** @typedef {"high"|"medium"|"low"} Priority */
+
 /**
  * @typedef {Object} Task
  * @property {string} id Identificador único.
  * @property {string} text Texto de la tarea.
  * @property {boolean} completed Si está completada.
+ * @property {Priority} priority Prioridad.
  * @property {number} createdAt Fecha de creación, en milisegundos.
  */
 
@@ -20,6 +23,9 @@
 
 /** Longitud máxima del texto de una tarea. */
 const MAX_TEXT_LENGTH = 120;
+
+/** Prioridades posibles y el nombre que se muestra. */
+const PRIORITIES = { high: "Alta", medium: "Media", low: "Baja" };
 
 /**
  * Prepara un texto para compararlo: sin tildes, en minúsculas y sin
@@ -80,12 +86,29 @@ function validateTaskText(rawText, tasks, ignoredId = null) {
 }
 
 /**
+ * Devuelve la prioridad si existe, o "medium" si no. Así las tareas guardadas
+ * antes de que hubiera prioridades siguen funcionando.
+ * @param {unknown} value
+ * @returns {Priority}
+ */
+function toPriority(value) {
+  return Object.hasOwn(PRIORITIES, value) ? value : "medium";
+}
+
+/**
  * Crea una tarea a partir de un texto ya validado.
  * @param {string} text
+ * @param {Priority} [priority]
  * @returns {Task}
  */
-function createTask(text) {
-  return { id: createId(), text, completed: false, createdAt: Date.now() };
+function createTask(text, priority = "medium") {
+  return {
+    id: createId(),
+    text,
+    completed: false,
+    priority: toPriority(priority),
+    createdAt: Date.now()
+  };
 }
 
 /**
@@ -108,21 +131,34 @@ function parseStoredTasks(json) {
       id: typeof item.id === "string" && item.id ? item.id : createId(),
       text: item.text,
       completed: item.completed === true,
+      priority: toPriority(item.priority),
       createdAt: Number.isFinite(item.createdAt) ? item.createdAt : Date.now()
     }));
 }
 
 /**
- * Filtra las tareas por estado.
- * @param {Task[]} tasks
- * @param {"all"|"pending"|"completed"} status
- * @returns {Task[]}
+ * @typedef {Object} Filters
+ * @property {"all"|"pending"|"completed"} [status] Estado.
+ * @property {"all"|Priority} [priority] Prioridad.
+ * @property {string} [search] Palabras que debe contener el texto.
  */
-function filterTasks(tasks, status) {
+
+/**
+ * Devuelve las tareas que cumplen todos los filtros. La búsqueda ignora
+ * tildes y mayúsculas, y las palabras pueden ir en cualquier orden.
+ * @param {Task[]} tasks
+ * @param {Filters} [filters]
+ * @returns {Task[]}
+ * @example filterTasks(tasks, { status: "pending", search: "reunion" })
+ */
+function filterTasks(tasks, { status = "all", priority = "all", search = "" } = {}) {
+  const words = normalizeText(search).split(" ");
   return tasks.filter(task => {
-    if (status === "pending") return !task.completed;
-    if (status === "completed") return task.completed;
-    return true;
+    if (status === "pending" && task.completed) return false;
+    if (status === "completed" && !task.completed) return false;
+    if (priority !== "all" && task.priority !== priority) return false;
+    const text = normalizeText(task.text);
+    return words.every(word => text.includes(word));
   });
 }
 
@@ -142,7 +178,7 @@ function getStats(tasks) {
 // En Node se exportan para poder probarlas.
 if (typeof module !== "undefined") {
   module.exports = {
-    MAX_TEXT_LENGTH, normalizeText, validateTaskText, createTask,
+    MAX_TEXT_LENGTH, PRIORITIES, normalizeText, validateTaskText, createTask,
     parseStoredTasks, filterTasks, getStats
   };
 }

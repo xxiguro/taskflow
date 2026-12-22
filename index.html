@@ -15,16 +15,32 @@
 		<form id="task-form">
 			<label for="task-input">Nueva tarea</label>
 			<input id="task-input" type="text" required>
+			<select id="task-priority" aria-label="Prioridad de la nueva tarea">
+				<option value="high">Alta</option>
+				<option value="medium" selected>Media</option>
+				<option value="low">Baja</option>
+			</select>
 			<button type="submit">Añadir</button>
 			<p id="form-message" role="alert"></p>
 		</form>
+		<div id="toolbar">
+			<label for="search-input">Buscar</label>
+			<input id="search-input" type="search">
+			<label for="priority-filter">Prioridad</label>
+			<select id="priority-filter">
+				<option value="all">Todas</option>
+				<option value="high">Alta</option>
+				<option value="medium">Media</option>
+				<option value="low">Baja</option>
+			</select>
+		</div>
+		<div id="filters" role="group" aria-label="Filtrar por estado">
+			<button type="button" data-filter="all">Todas</button>
+			<button type="button" data-filter="pending">Pendientes</button>
+			<button type="button" data-filter="completed">Completadas</button>
+		</div>
 		<ul id="task-list"></ul>
-	<div id="filters">
-  <button type="button" data-filter="all">Todas</button>
-  <button type="button" data-filter="pending">Pendientes</button>
-  <button type="button" data-filter="completed">Completadas</button>
-</div>
-	
+		<p id="empty-message" role="status" hidden></p>
 	</main>
 	<aside>
 		<section id="stats" aria-live="polite">
@@ -35,7 +51,24 @@
 		<li class="task">
 			<input type="checkbox" class="task-check">
 			<span class="task-text"></span>
+			<span class="task-priority"></span>
+			<button type="button" class="edit-btn">Editar</button>
 			<button type="button" class="delete-btn" aria-label="Eliminar tarea">✕</button>
+		</li>
+	</template>
+	<template id="edit-template">
+		<li class="task">
+			<form class="edit-form" novalidate>
+				<input type="text" class="edit-input" aria-label="Texto de la tarea">
+				<select class="edit-priority" aria-label="Prioridad de la tarea">
+					<option value="high">Alta</option>
+					<option value="medium" selected>Media</option>
+					<option value="low">Baja</option>
+				</select>
+				<button type="submit">Guardar</button>
+				<button type="button" class="cancel-btn">Cancelar</button>
+				<p class="edit-message" role="alert"></p>
+			</form>
 		</li>
 	</template>
 	<script src="tasks.js"></script>

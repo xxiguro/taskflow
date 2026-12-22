@@ -5,14 +5,21 @@ const STORAGE_KEY = "taskflow-tasks";
 
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
+const prioritySelect = document.getElementById("task-priority");
 const message = document.getElementById("form-message");
 const list = document.getElementById("task-list");
 const template = document.getElementById("task-template");
 const stats = document.getElementById("stats");
 const filters = document.getElementById("filters");
+const searchInput = document.getElementById("search-input");
+const priorityFilter = document.getElementById("priority-filter");
+const emptyMessage = document.getElementById("empty-message");
+const editTemplate = document.getElementById("edit-template");
 
 let tasks = loadTasks();
-let currentFilter = "all";
+let currentFilters = { status: "all", priority: "all", search: "" };
+/** @type {string|null} Id de la tarea que se está editando. */
+let editingId = null;
 
 /**
  * Lee las tareas guardadas. Si el navegador bloquea localStorage, empieza vacía.
@@ -36,12 +43,19 @@ function saveAndRender() {
   render();
 }
 
-/** Pinta las tareas del filtro activo. */
+/** Pinta las tareas que cumplen los filtros activos. */
 function render() {
   list.innerHTML = "";
-  filterTasks(tasks, currentFilter).forEach(task => list.appendChild(createTaskElement(task)));
+  const visible = filterTasks(tasks, currentFilters);
+  visible.forEach(task => {
+    list.appendChild(task.id === editingId ? createEditElement(task) : createTaskElement(task));
+  });
+  emptyMessage.hidden = visible.length > 0;
+  emptyMessage.textContent = tasks.length === 0
+    ? "Todavía no hay tareas. Añade la primera."
+    : "Ninguna tarea coincide con los filtros.";
   filters.querySelectorAll("button[data-filter]").forEach(button => {
-    button.setAttribute("aria-pressed", String(button.dataset.filter === currentFilter));
+    button.setAttribute("aria-pressed", String(button.dataset.filter === currentFilters.status));
   });
   renderStats();
 }
@@ -58,8 +72,46 @@ function createTaskElement(task) {
   check.checked = task.completed;
   check.setAttribute("aria-label", `Completar: ${task.text}`);
   li.querySelector(".task-text").textContent = task.text;
+  const badge = li.querySelector(".task-priority");
+  badge.textContent = PRIORITIES[task.priority];
+  badge.dataset.priority = task.priority;
+  li.querySelector(".edit-btn").setAttribute("aria-label", `Editar: ${task.text}`);
   li.querySelector(".delete-btn").setAttribute("aria-label", `Eliminar: ${task.text}`);
   return li;
+}
+
+/**
+ * Crea el formulario que sustituye a una tarea mientras se edita.
+ * @param {Task} task
+ * @returns {HTMLElement}
+ */
+function createEditElement(task) {
+  const li = editTemplate.content.cloneNode(true).querySelector(".task");
+  li.dataset.id = task.id;
+  li.querySelector(".edit-input").value = task.text;
+  li.querySelector(".edit-priority").value = task.priority;
+  return li;
+}
+
+/**
+ * Empieza a editar una tarea y pone el foco en su texto.
+ * @param {string} id
+ */
+function startEditing(id) {
+  editingId = id;
+  render();
+  const editInput = list.querySelector(".edit-input");
+  editInput.focus();
+  editInput.select();
+}
+
+/** Cierra la edición y devuelve el foco al botón de editar de esa tarea. */
+function stopEditing() {
+  const id = editingId;
+  editingId = null;
+  render();
+  const li = [...list.children].find(item => item.dataset.id === id);
+  if (li) li.querySelector(".edit-btn").focus();
 }
 
 /** Pinta las estadísticas. */
@@ -82,16 +134,45 @@ form.addEventListener("submit", event => {
     input.focus();
     return;
   }
-  tasks.push(createTask(result.text));
+  tasks.push(createTask(result.text, prioritySelect.value));
   input.value = "";
+  prioritySelect.value = "medium";
   saveAndRender();
 });
 
 list.addEventListener("click", event => {
-  if (!event.target.classList.contains("delete-btn")) return;
   const li = event.target.closest(".task");
-  tasks = tasks.filter(task => task.id !== li.dataset.id);
+  if (!li) return;
+  if (event.target.classList.contains("delete-btn")) {
+    tasks = tasks.filter(task => task.id !== li.dataset.id);
+    saveAndRender();
+  } else if (event.target.classList.contains("edit-btn")) {
+    startEditing(li.dataset.id);
+  } else if (event.target.classList.contains("cancel-btn")) {
+    stopEditing();
+  }
+});
+
+list.addEventListener("submit", event => {
+  event.preventDefault();
+  const task = tasks.find(item => item.id === editingId);
+  if (!task) return;
+  const editInput = event.target.querySelector(".edit-input");
+  // Una tarea completada puede repetir texto: solo se comparan las pendientes.
+  const result = validateTaskText(editInput.value, task.completed ? [] : tasks, task.id);
+  event.target.querySelector(".edit-message").textContent = result.error;
+  if (!result.valid) {
+    editInput.focus();
+    return;
+  }
+  task.text = result.text;
+  task.priority = toPriority(event.target.querySelector(".edit-priority").value);
   saveAndRender();
+  stopEditing();
+});
+
+list.addEventListener("keydown", event => {
+  if (event.key === "Escape" && editingId !== null) stopEditing();
 });
 
 list.addEventListener("change", event => {
@@ -106,7 +187,17 @@ list.addEventListener("change", event => {
 filters.addEventListener("click", event => {
   const button = event.target.closest("button[data-filter]");
   if (!button) return;
-  currentFilter = button.dataset.filter;
+  currentFilters.status = button.dataset.filter;
+  render();
+});
+
+searchInput.addEventListener("input", () => {
+  currentFilters.search = searchInput.value;
+  render();
+});
+
+priorityFilter.addEventListener("change", () => {
+  currentFilters.priority = priorityFilter.value;
   render();
 });
 

@@ -88,9 +88,15 @@ h2 {
   font-weight: 600;
 }
 
-#task-input {
+#task-input,
+#search-input,
+.edit-input {
   flex: 1 1 14rem;
   min-width: 0;
+}
+
+input:not([type="checkbox"]),
+select {
   min-height: 2.75rem;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--color-borde);
@@ -126,19 +132,22 @@ button:active {
 }
 
 button:focus-visible,
-#task-input:focus-visible,
+input:focus-visible,
+select:focus-visible,
 .task-check:focus-visible {
   outline: 3px solid #a5b4fc;
   outline-offset: 3px;
 }
 
-#form-message {
+#form-message,
+.edit-message {
   flex: 0 0 100%;
   margin: 0;
   color: var(--color-peligro);
 }
 
-#form-message:empty {
+#form-message:empty,
+.edit-message:empty {
   display: none;
 }
 
@@ -181,6 +190,51 @@ button:focus-visible,
   text-decoration: line-through;
 }
 
+.task-priority {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  color: #374151;
+  background: #e5e7eb;
+  font-size: 0.875rem;
+}
+
+.task-priority[data-priority="high"] {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.task-priority[data-priority="medium"] {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.edit-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.edit-btn,
+.cancel-btn {
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+}
+
+.edit-btn:hover,
+.cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+.edit-btn {
+  flex: 0 0 auto;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+}
+
 .delete-btn {
   flex: 0 0 auto;
   min-height: 2.25rem;
@@ -192,11 +246,29 @@ button:focus-visible,
   background: var(--color-peligro-hover);
 }
 
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+#toolbar label {
+  font-weight: 600;
+}
+
+#empty-message {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
 #filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin: 1rem 0;
 }
 
 #filters button {
@@ -255,8 +327,12 @@ button:focus-visible,
     width: 100%;
   }
 
-  #filters button {
-    flex-basis: 100%;
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .task-text {
+    flex-basis: 70%;
   }
 }
 

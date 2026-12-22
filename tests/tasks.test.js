@@ -5,8 +5,8 @@ const {
   MAX_TEXT_LENGTH, validateTaskText, createTask, parseStoredTasks, filterTasks, getStats
 } = require("../tasks.js");
 
-const pan = { id: "1", text: "Comprar pan", completed: false, createdAt: 1 };
-const informe = { id: "2", text: "Enviar informe", completed: true, createdAt: 2 };
+const pan = { id: "1", text: "Comprar pan", completed: false, priority: "low", createdAt: 1 };
+const informe = { id: "2", text: "Enviar informe", completed: true, priority: "high", createdAt: 2 };
 
 test("validateTaskText limpia los espacios", () => {
   assert.equal(validateTaskText("  Leer   un libro ", []).text, "Leer un libro");
@@ -39,11 +39,26 @@ test("parseStoredTasks conserva las tareas válidas", () => {
   assert.equal(task.text, "Comprar pan");
 });
 
-test("filterTasks filtra por estado", () => {
+test("parseStoredTasks da prioridad media a las tareas antiguas", () => {
+  const { priority, ...antigua } = pan;
+  assert.equal(parseStoredTasks(JSON.stringify([antigua]))[0].priority, "medium");
+});
+
+test("filterTasks filtra por estado y prioridad", () => {
   const all = [pan, informe];
-  assert.deepEqual(filterTasks(all, "all"), all);
-  assert.deepEqual(filterTasks(all, "pending"), [pan]);
-  assert.deepEqual(filterTasks(all, "completed"), [informe]);
+  assert.deepEqual(filterTasks(all), all);
+  assert.deepEqual(filterTasks(all, { status: "pending" }), [pan]);
+  assert.deepEqual(filterTasks(all, { status: "completed" }), [informe]);
+  assert.deepEqual(filterTasks(all, { priority: "high" }), [informe]);
+  assert.deepEqual(filterTasks(all, { status: "pending", priority: "high" }), []);
+});
+
+test("filterTasks busca sin tildes, mayúsculas ni orden", () => {
+  const reunion = { ...pan, id: "3", text: "Preparar la Reunión del lunes" };
+  const all = [pan, reunion];
+  assert.deepEqual(filterTasks(all, { search: "LUNES reunion" }), [reunion]);
+  assert.deepEqual(filterTasks(all, { search: "   " }), all);
+  assert.deepEqual(filterTasks(all, { search: "dentista" }), []);
 });
 
 test("getStats calcula el progreso, también con la lista vacía", () => {
