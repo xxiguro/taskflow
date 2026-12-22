@@ -12,6 +12,7 @@
  * @property {boolean} completed Si está completada.
  * @property {Priority} priority Prioridad.
  * @property {number} createdAt Fecha de creación, en milisegundos.
+ * @property {string|null} dueDate Fecha límite ISO (YYYY-MM-DD), o null.
  */
 
 /**
@@ -96,18 +97,58 @@ function toPriority(value) {
 }
 
 /**
+ * Normaliza una fecha límite. Solo acepta fechas reales en formato YYYY-MM-DD.
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+function normalizeDueDate(value) {
+  if (typeof value !== "string" || value === "") return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+    ? value
+    : null;
+}
+
+/** @returns {string} Fecha local de hoy en formato YYYY-MM-DD. */
+function localToday() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Indica si una tarea pendiente tiene una fecha límite pasada.
+ * @param {Task} task
+ * @param {string} [today]
+ * @returns {boolean}
+ */
+function isTaskOverdue(task, today = localToday()) {
+  const dueDate = normalizeDueDate(task.dueDate);
+  const todayDate = normalizeDueDate(today);
+  return !task.completed && dueDate !== null && todayDate !== null && dueDate < todayDate;
+}
+
+/**
  * Crea una tarea a partir de un texto ya validado.
  * @param {string} text
  * @param {Priority} [priority]
+ * @param {string|null} [dueDate]
  * @returns {Task}
  */
-function createTask(text, priority = "medium") {
+function createTask(text, priority = "medium", dueDate = null) {
   return {
     id: createId(),
     text,
     completed: false,
     priority: toPriority(priority),
-    createdAt: Date.now()
+    createdAt: Date.now(),
+    dueDate: normalizeDueDate(dueDate)
   };
 }
 
@@ -132,7 +173,8 @@ function parseStoredTasks(json) {
       text: item.text,
       completed: item.completed === true,
       priority: toPriority(item.priority),
-      createdAt: Number.isFinite(item.createdAt) ? item.createdAt : Date.now()
+      createdAt: Number.isFinite(item.createdAt) ? item.createdAt : Date.now(),
+      dueDate: normalizeDueDate(item.dueDate)
     }));
 }
 
@@ -179,6 +221,7 @@ function getStats(tasks) {
 if (typeof module !== "undefined") {
   module.exports = {
     MAX_TEXT_LENGTH, PRIORITIES, normalizeText, validateTaskText, createTask,
-    parseStoredTasks, filterTasks, getStats
+    parseStoredTasks, filterTasks, getStats, normalizeDueDate, localToday,
+    isTaskOverdue
   };
 }

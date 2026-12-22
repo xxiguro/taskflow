@@ -15,6 +15,8 @@
 		<form id="task-form">
 			<label for="task-input">Nueva tarea</label>
 			<input id="task-input" type="text" required>
+			<label for="task-due-date">Fecha límite</label>
+			<input id="task-due-date" type="date">
 			<select id="task-priority" aria-label="Prioridad de la nueva tarea">
 				<option value="high">Alta</option>
 				<option value="medium" selected>Media</option>
@@ -52,6 +54,8 @@
 			<input type="checkbox" class="task-check">
 			<span class="task-text"></span>
 			<span class="task-priority"></span>
+			<span class="task-due-date"></span>
+			<span class="overdue-badge" hidden>Vencida</span>
 			<button type="button" class="edit-btn">Editar</button>
 			<button type="button" class="delete-btn" aria-label="Eliminar tarea">✕</button>
 		</li>
@@ -65,6 +69,7 @@
 					<option value="medium" selected>Media</option>
 					<option value="low">Baja</option>
 				</select>
+				<input type="date" class="edit-due-date" aria-label="Fecha límite de la tarea">
 				<button type="submit">Guardar</button>
 				<button type="button" class="cancel-btn">Cancelar</button>
 				<p class="edit-message" role="alert"></p>
