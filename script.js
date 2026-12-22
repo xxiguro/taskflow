@@ -85,7 +85,7 @@ function createTaskElement(task) {
   badge.textContent = PRIORITIES[task.priority];
   badge.dataset.priority = task.priority;
   const dueDate = li.querySelector(".task-due-date");
-  dueDate.textContent = task.dueDate ? `Fecha límite: ${task.dueDate}` : "";
+  dueDate.textContent = task.dueDate ? `Fecha límite: ${task.dueDate.split("-").reverse().join("/")}` : "";
   dueDate.hidden = task.dueDate === null;
   const overdue = li.querySelector(".overdue-badge");
   overdue.hidden = !isTaskOverdue(task);
