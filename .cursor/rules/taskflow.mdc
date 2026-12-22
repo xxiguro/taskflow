@@ -1,0 +1,11 @@
+---
+description: Reglas de TaskFlow
+alwaysApply: true
+---
+
+- HTML, CSS y JavaScript sin dependencias. index.html se abre directamente, así que no uses import/export.
+- tasks.js contiene la lógica pura. script.js contiene el DOM, los eventos y localStorage.
+- Código en inglés; textos de la interfaz, comentarios y JSDoc en español.
+- Muestra el texto de las tareas con textContent, nunca con innerHTML.
+- Las tareas ya guardadas deben seguir funcionando si cambia su formato.
+- Si cambias tasks.js, actualiza tests/tasks.test.js y ejecuta `node --test`.
