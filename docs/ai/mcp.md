@@ -1,6 +1,6 @@
 # Servidores MCP
 
-**Estado:** configuración escrita. Falta activarla en Cursor y hacer las consultas.
+**Estado:** configuración escrita para Cursor y VS Code. No se ha activado ni se han hecho las consultas, porque se agotó el límite semanal de Cursor.
 
 MCP (Model Context Protocol) es un protocolo para que un asistente use herramientas externas, como leer archivos o consultar GitHub.
 
@@ -13,6 +13,13 @@ La configuración está en `.cursor/mcp.json`. Usa el servidor `@modelcontextpro
 3. En los ajustes de Cursor, busca la sección de MCP y comprueba que `filesystem` está activo.
 
 Si en Windows no arranca, cambia `"command"` por `"cmd"` y empieza `"args"` con `"/c", "npx"`.
+
+### En VS Code con Copilot
+
+VS Code usa otro archivo, `.vscode/mcp.json`, con el mismo servidor:
+
+1. Abre `.vscode/mcp.json` y pulsa **Start**, encima del nombre del servidor.
+2. En el chat de Copilot, en modo Agent, haz las consultas de la tabla.
 
 ## GitHub (opcional)
 
@@ -37,8 +44,8 @@ La respuesta esperada sale de revisar el repositorio el 22/12/2026. Sirve para s
 
 | Consulta | Respuesta esperada | Resultado |
 |---|---|---|
-| Usa el servidor filesystem. ¿Qué funciones y constantes de tasks.js no usa script.js directamente? | `normalizeText`, `createId` y `MAX_TEXT_LENGTH` | Pendiente |
-| Usa el servidor filesystem. ¿Qué datos de una tarea se guardan y qué pasa si localStorage está dañado? | `id`, `text`, `completed`, `priority` y `createdAt`. Se descarta lo que no sea válido | Pendiente |
-| Usa el servidor filesystem. ¿Qué funciones de tasks.js no tienen una prueba directa? | `normalizeText`, `createId` y `toPriority` | Pendiente |
-| Usa el servidor github. ¿Qué pull requests se han fusionado en main? | Los números 1 a 4 | Pendiente |
-| Usa el servidor github. ¿Qué rama tiene un commit que no estaba en main? | `feature/tailwind`, con la primera versión de `docs/ai` | Pendiente |
+| Usa el servidor filesystem. ¿Qué funciones y constantes de tasks.js no usa script.js directamente? | `normalizeText`, `createId` y `MAX_TEXT_LENGTH` | Sin hacer |
+| Usa el servidor filesystem. ¿Qué datos de una tarea se guardan y qué pasa si localStorage está dañado? | `id`, `text`, `completed`, `priority` y `createdAt`. Se descarta lo que no sea válido | Sin hacer |
+| Usa el servidor filesystem. ¿Qué funciones de tasks.js no tienen una prueba directa? | `normalizeText`, `createId` y `toPriority` | Sin hacer |
+| Usa el servidor github. ¿Qué pull requests se han fusionado en main? | Los números 1 a 4 | Sin hacer |
+| Usa el servidor github. ¿Qué rama tiene un commit que no estaba en main? | `feature/tailwind`, con la primera versión de `docs/ai` | Sin hacer |

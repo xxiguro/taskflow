@@ -1,6 +1,6 @@
 # Experimento: resolver un problema con IA y sin IA
 
-**Estado:** la solución con IA está hecha. La solución sin IA y los tiempos están pendientes.
+**Estado:** solo está hecha la solución con IA. La solución sin IA no se ha realizado, así que todavía no hay comparación.
 
 ## Problema
 
@@ -28,12 +28,11 @@ Copia el enunciado de arriba en un asistente y comprueba la respuesta igual. La 
 
 | | Sin IA | Con IA (Claude Opus 5.6) |
 |---|---|---|
-| Tiempo | Pendiente | No medido |
-| Comprobaciones superadas (de 6) | Pendiente | 6 |
-| ¿Puedes explicar cada línea? | Pendiente | Pendiente |
+| Tiempo | Sin hacer | No medido |
+| Comprobaciones superadas (de 6) | Sin hacer | 6 |
 
 Claude escribió también las comprobaciones, así que su 6 de 6 no es una prueba independiente.
 
 ## Conclusión
 
-Pendiente. ¿Qué parte costó más sin IA? ¿Entendiste la solución de la IA lo bastante como para cambiarla?
+No se puede concluir nada sobre trabajar con o sin IA hasta hacer la parte manual. Lo que sí se ha comprobado es que la solución de Claude cumple los 6 casos del enunciado.

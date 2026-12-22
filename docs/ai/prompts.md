@@ -22,7 +22,23 @@ Los prompts más útiles fueron los que describían un problema concreto y pedí
 
 ## Técnicas de prompting
 
-Estos prompts están preparados para TaskFlow. Los resultados están pendientes.
+Los dos primeros se usaron en el proyecto. Los demás están preparados, pero no se han ejecutado.
+
+### Pedir un plan antes de editar
+
+> Añade una fecha límite opcional a las tareas. (...) Las tareas ya guardadas no tienen fecha y deben seguir funcionando. (...) Enséñame el plan antes de editar.
+
+**Por qué:** revisar un plan es más rápido que revisar código equivocado.
+
+**Resultado con Copilot:** mostró un plan de 5 puntos y esperó la confirmación. El código funcionó a la primera y las tareas antiguas siguieron funcionando.
+
+### Limitar el cambio
+
+> Al volver a pintar la lista se pierde el texto y la prioridad que se estaban editando sin guardar. Haz el cambio más pequeño que lo arregle, sin cambiar nada más.
+
+**Por qué:** explica el fallo que se ve y evita que el asistente reescriba otras partes.
+
+**Resultado con Cursor:** solo cambió dos funciones de `script.js` y arregló el fallo. Aun así, intentó abrir un servidor para probarlo.
 
 ### Rol
 
@@ -30,13 +46,13 @@ Estos prompts están preparados para TaskFlow. Los resultados están pendientes.
 
 **Por qué:** el rol dice en qué fijarse. El límite y el orden evitan una lista interminable.
 
-**Resultado:** pendiente.
+**Resultado:** sin ejecutar.
 
 ### Sin ejemplos (zero-shot)
 
 > Escribe un mensaje de commit para este cambio: ahora la búsqueda ignora las tildes.
 
-**Resultado:** pendiente.
+**Resultado:** sin ejecutar.
 
 ### Con ejemplos (few-shot)
 
@@ -53,15 +69,7 @@ Estos prompts están preparados para TaskFlow. Los resultados están pendientes.
 
 **Por qué:** los ejemplos salen del historial real del repositorio y enseñan el idioma, el verbo inicial y la longitud sin explicarlos.
 
-**Resultado:** pendiente. Compara si respeta el estilo mejor que sin ejemplos.
-
-### Restricciones y pasos
-
-> Quiero ordenar las tareas por prioridad. Antes de escribir código, dime qué archivos cambiarías y qué casos límite ves. Restricciones: sin dependencias, sin modificar la lista original y sin romper las tareas ya guardadas. Espera mi confirmación.
-
-**Por qué:** revisar un plan es más rápido que revisar código equivocado.
-
-**Resultado:** pendiente.
+**Resultado:** sin ejecutar.
 
 ## Prompt usado con Claude
 

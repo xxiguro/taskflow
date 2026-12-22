@@ -20,6 +20,12 @@ Pedí que se revisara el contenido de `style.css`. Después comprobé el archivo
 - No ejecutar comandos sin entender para qué sirven.
 - No afirmar que una herramienta o función se probó si no la probé.
 
-## Herramientas pendientes de probar
+## Segunda parte: Cursor y Copilot
 
-Todavía no he probado Cursor, Copilot ni un servidor MCP. No los incluyo como parte de mi flujo realizado. Las prácticas están preparadas en [cursor.md](cursor.md) y [mcp.md](mcp.md).
+1. Crear una rama para cada herramienta.
+2. Dar los archivos o el código como contexto y pedir un cambio concreto.
+3. Leer el plan o los cambios antes de aceptarlos.
+4. Probar en el navegador y con `node --test`.
+5. Hacer commit, push y pull request.
+
+Los resultados están en [cursor.md](cursor.md). El servidor MCP está configurado, pero no se ha activado ([mcp.md](mcp.md)).
