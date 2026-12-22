@@ -1,6 +1,6 @@
 # Flujo de trabajo con Cursor
 
-**Estado:** guía preparada. Las prácticas con Cursor están pendientes.
+**Estado:** dos prácticas hechas con Cursor y dos con GitHub Copilot el 22/12/2026.
 
 ## Instalación
 
@@ -22,53 +22,67 @@
 
 Fuente: [documentación de Cursor](https://cursor.com/help/customization/keyboard-shortcuts). El enunciado habla de Composer; en la versión actual, los cambios en varios archivos se hacen desde el panel Agent.
 
-## Práctica 1: chat contextual
+## Práctica 1: chat contextual en Cursor
 
-> @script.js @tasks.js Explica qué ocurre, función por función, desde que pulso "Añadir" hasta que la tarea aparece en la lista.
+> @script.js @tasks.js Explica qué ocurre, función por función, desde que pulso "Añadir" hasta que la tarea aparece en la lista. No modifiques ningún archivo.
 
-**Para comprobarlo:** debe mencionar `validateTaskText`, `createTask`, `saveAndRender`, `render` y `createTaskElement`.
+**Resultado:** correcto, con el modelo Grok 4.7. Explicó `validateTaskText`, `createTask`, `saveAndRender`, `render` y `createTaskElement` sin inventar ninguna función. También consultó `index.html` y vio que el atributo `required` actúa antes que el código.
 
-**Resultado:** pendiente.
+**Imprecisión:** dijo que la casilla queda desmarcada en cada tarea visible. Solo es cierto para la tarea nueva.
 
-## Práctica 2: edición inline
+## Práctica 2: corregir un fallo en Cursor
 
-Hay un fallo real sin corregir: si estás editando una tarea y marcas otra como completada, se pierde lo que habías escrito. Selecciona la función `createEditElement` de `script.js`, pulsa Ctrl + K y escribe:
+**Fallo:** si se editaba una tarea y se marcaba otra, se perdía el texto sin guardar.
 
-> Al volver a pintar la lista se pierde el texto que se estaba editando. Explica la causa y propón el cambio más pequeño que lo arregle.
+> Al volver a pintar la lista se pierde el texto y la prioridad que se estaban editando sin guardar. Haz el cambio más pequeño que lo arregle, sin cambiar nada más.
 
-**Para comprobarlo:** edita una tarea, cambia el texto sin guardar y marca otra. El texto debe seguir ahí.
+**Resultado:** arreglado a la primera. `render` guarda el borrador antes de vaciar la lista y `createEditElement` lo recupera. Se comprobó en el navegador.
 
-**Resultado:** pendiente.
+**Observaciones:**
 
-## Práctica 3: cambio en varios archivos
+- La petición se hizo con el código seleccionado, pero la resolvió el panel Agent. La edición inline se practicó después con Copilot (práctica 4).
+- Cursor pidió permiso para abrir un servidor local que no se había pedido. Se rechazó, porque la prueba se podía hacer a mano.
+- Dejó un archivo temporal, `taskflow-expr.js`, que hubo que borrar.
+- Después de esta práctica se agotó el límite semanal del plan gratuito.
 
-Crea una rama con `git switch -c feature/fecha-limite` y pide en el panel Agent:
+## Práctica 3: cambio en varios archivos con Copilot
+
+Estaba prevista en Cursor, pero se hizo con Copilot en VS Code por el límite de uso.
 
 > Añade una fecha límite opcional a las tareas. Se elige al crear y al editar, se muestra en la lista y las tareas pendientes con fecha pasada se marcan como vencidas. Las tareas ya guardadas no tienen fecha y deben seguir funcionando. Cambia index.html, style.css, script.js, tasks.js y las pruebas. Enséñame el plan antes de editar.
 
-**Para comprobarlo:** revisa los cambios de cada archivo antes de aceptarlos, ejecuta `node --test` y prueba la aplicación.
+**Resultado:** funcionó a la primera. Presentó el plan en unos 15 segundos, esperó la confirmación y cambió 5 archivos (114 líneas añadidas y 8 eliminadas). Añadió 4 pruebas y pasan las 15.
 
-**Resultado:** pendiente.
+**Observaciones:**
 
-## Mejora de productividad
+- No pudo ejecutar las pruebas porque Node.js no estaba instalado, y lo dijo claramente. Se ejecutaron después.
+- Mostraba la fecha como `2026-12-21` en vez de `21/12/2026`. Se corrigió en la práctica 4.
 
-| Práctica | Tiempo con Cursor | Tiempo estimado a mano | Qué hubo que corregir |
-|---|---|---|---|
-| 1 | Pendiente | Pendiente | Pendiente |
-| 2 | Pendiente | Pendiente | Pendiente |
-| 3 | Pendiente | Pendiente | Pendiente |
+## Práctica 4: edición inline con Copilot
 
-## Comparación con GitHub Copilot
+En VS Code, la edición inline se abre con Ctrl + I sobre la línea seleccionada.
 
-1. En VS Code, pulsa el icono de Copilot y elige **Sign up for Copilot Free**. Necesitas una cuenta de GitHub.
-2. Vuelve a la rama `feature/ia` y crea otra para Copilot.
-3. Repite las prácticas 2 y 3 con los mismos prompts.
+> Muestra la fecha como DD/MM/AAAA. task.dueDate es un texto AAAA-MM-DD: reordena el texto sin usar Date, para evitar errores de zona horaria.
 
-Copilot Free incluye una cantidad limitada de créditos y elige el modelo automáticamente ([planes de Copilot](https://docs.github.com/en/copilot/get-started/plans)).
+**Resultado:** cambió una sola línea de `script.js` y la fecha se muestra como `21/12/2026`.
+
+## Comparación entre Cursor y Copilot
 
 | Criterio | Cursor | Copilot |
 |---|---|---|
-| ¿Funcionó a la primera? | Pendiente | Pendiente |
-| ¿Pasó `node --test`? | Pendiente | Pendiente |
-| ¿Cambió algo que no se pidió? | Pendiente | Pendiente |
-| Facilidad de uso (1 a 5) | Pendiente | Pendiente |
+| Tarea | Corregir un fallo en un archivo | Añadir una función en 5 archivos |
+| ¿Funcionó a la primera? | Sí | Sí |
+| ¿Pasó `node --test`? | Sí, 11 de 11 | Sí, 15 de 15 |
+| ¿Hizo algo que no se pidió? | Intentó abrir un servidor y dejó un archivo temporal | No |
+| ¿Pidió permiso antes de ejecutar comandos? | Sí | Sí |
+| Límite del plan gratuito | Agotado tras las primeras pruebas | No se alcanzó |
+
+**Limitación:** las tareas fueron distintas, así que la tabla describe lo que ocurrió y no demuestra cuál es mejor.
+
+## Mejora de productividad
+
+- **Entender código:** una sola pregunta dio el recorrido completo por dos archivos.
+- **Cambios en varios archivos:** Copilot adaptó interfaz, estilos, lógica y pruebas a la vez.
+- **Lo que no ahorra:** leer los cambios, probarlos en el navegador y decidir qué permisos dar.
+
+No se midió cuánto se habría tardado sin IA.

@@ -8,7 +8,8 @@ Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarla
 > Si el repositorio continúa privado, solo podrán verlo las personas con acceso concedido.
 ## Funcionalidades
 - Añadir tareas con prioridad alta, media o baja.
-- Editar el texto y la prioridad de una tarea.
+- Poner una fecha límite opcional y ver qué tareas están vencidas.
+- Editar el texto, la prioridad y la fecha de una tarea.
 - Buscar tareas sin tener en cuenta tildes ni mayúsculas.
 - Marcar tareas como completadas y desmarcarlas.
 - Eliminar tareas.
@@ -44,6 +45,7 @@ taskflow/
 ├── tests/       # Pruebas de tasks.js
 ├── docs/ai/     # Uso de IA en el proyecto
 ├── .cursor/     # Reglas y servidor MCP para Cursor
+├── .vscode/     # Servidor MCP para VS Code
 └── README.md    # Información del proyecto
 ```
 ## Uso

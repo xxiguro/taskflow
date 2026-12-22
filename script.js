@@ -6,6 +6,7 @@ const STORAGE_KEY = "taskflow-tasks";
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const prioritySelect = document.getElementById("task-priority");
+const dueDateInput = document.getElementById("task-due-date");
 const message = document.getElementById("form-message");
 const list = document.getElementById("task-list");
 const template = document.getElementById("task-template");
@@ -45,10 +46,18 @@ function saveAndRender() {
 
 /** Pinta las tareas que cumplen los filtros activos. */
 function render() {
+  const currentEdit = list.querySelector(".edit-form");
+  const draft = currentEdit && currentEdit.closest(".task").dataset.id === editingId
+    ? {
+        text: currentEdit.querySelector(".edit-input").value,
+        priority: currentEdit.querySelector(".edit-priority").value,
+        dueDate: currentEdit.querySelector(".edit-due-date").value,
+      }
+    : null;
   list.innerHTML = "";
   const visible = filterTasks(tasks, currentFilters);
   visible.forEach(task => {
-    list.appendChild(task.id === editingId ? createEditElement(task) : createTaskElement(task));
+    list.appendChild(task.id === editingId ? createEditElement(task, draft) : createTaskElement(task));
   });
   emptyMessage.hidden = visible.length > 0;
   emptyMessage.textContent = tasks.length === 0
@@ -75,6 +84,12 @@ function createTaskElement(task) {
   const badge = li.querySelector(".task-priority");
   badge.textContent = PRIORITIES[task.priority];
   badge.dataset.priority = task.priority;
+  const dueDate = li.querySelector(".task-due-date");
+  dueDate.textContent = task.dueDate ? `Fecha límite: ${task.dueDate.split("-").reverse().join("/")}` : "";
+  dueDate.hidden = task.dueDate === null;
+  const overdue = li.querySelector(".overdue-badge");
+  overdue.hidden = !isTaskOverdue(task);
+  li.classList.toggle("overdue", isTaskOverdue(task));
   li.querySelector(".edit-btn").setAttribute("aria-label", `Editar: ${task.text}`);
   li.querySelector(".delete-btn").setAttribute("aria-label", `Eliminar: ${task.text}`);
   return li;
@@ -82,14 +97,17 @@ function createTaskElement(task) {
 
 /**
  * Crea el formulario que sustituye a una tarea mientras se edita.
+ * Si hay un borrador de esa misma tarea, conserva los campos sin guardar.
  * @param {Task} task
+ * @param {{ text: string, priority: string, dueDate: string }|null} [draft]
  * @returns {HTMLElement}
  */
-function createEditElement(task) {
+function createEditElement(task, draft) {
   const li = editTemplate.content.cloneNode(true).querySelector(".task");
   li.dataset.id = task.id;
-  li.querySelector(".edit-input").value = task.text;
-  li.querySelector(".edit-priority").value = task.priority;
+  li.querySelector(".edit-input").value = draft ? draft.text : task.text;
+  li.querySelector(".edit-priority").value = draft ? draft.priority : task.priority;
+  li.querySelector(".edit-due-date").value = draft ? draft.dueDate : (task.dueDate || "");
   return li;
 }
 
@@ -134,9 +152,10 @@ form.addEventListener("submit", event => {
     input.focus();
     return;
   }
-  tasks.push(createTask(result.text, prioritySelect.value));
+  tasks.push(createTask(result.text, prioritySelect.value, dueDateInput.value));
   input.value = "";
   prioritySelect.value = "medium";
+  dueDateInput.value = "";
   saveAndRender();
 });
 
@@ -167,6 +186,7 @@ list.addEventListener("submit", event => {
   }
   task.text = result.text;
   task.priority = toPriority(event.target.querySelector(".edit-priority").value);
+  task.dueDate = normalizeDueDate(event.target.querySelector(".edit-due-date").value);
   saveAndRender();
   stopEditing();
 });

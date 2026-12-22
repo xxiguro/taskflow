@@ -2,7 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  MAX_TEXT_LENGTH, validateTaskText, createTask, parseStoredTasks, filterTasks, getStats
+  MAX_TEXT_LENGTH, validateTaskText, createTask, parseStoredTasks, filterTasks, getStats,
+  normalizeDueDate, isTaskOverdue
 } = require("../tasks.js");
 
 const pan = { id: "1", text: "Comprar pan", completed: false, priority: "low", createdAt: 1 };
@@ -42,6 +43,31 @@ test("parseStoredTasks conserva las tareas válidas", () => {
 test("parseStoredTasks da prioridad media a las tareas antiguas", () => {
   const { priority, ...antigua } = pan;
   assert.equal(parseStoredTasks(JSON.stringify([antigua]))[0].priority, "medium");
+});
+
+test("parseStoredTasks conserva compatibilidad con tareas sin fecha límite", () => {
+  const [task] = parseStoredTasks(JSON.stringify([pan]));
+  assert.equal(task.dueDate, null);
+});
+
+test("normalizeDueDate acepta fechas válidas y rechaza valores inválidos", () => {
+  assert.equal(normalizeDueDate("2026-12-22"), "2026-12-22");
+  assert.equal(normalizeDueDate(""), null);
+  assert.equal(normalizeDueDate("2026-02-30"), null);
+  assert.equal(normalizeDueDate("22-12-2026"), null);
+});
+
+test("createTask guarda una fecha límite opcional", () => {
+  assert.equal(createTask("A", "medium", "2026-12-22").dueDate, "2026-12-22");
+  assert.equal(createTask("A").dueDate, null);
+});
+
+test("isTaskOverdue marca solo pendientes con fechas pasadas", () => {
+  assert.equal(isTaskOverdue({ ...pan, dueDate: "2026-12-21" }, "2026-12-22"), true);
+  assert.equal(isTaskOverdue({ ...pan, dueDate: "2026-12-22" }, "2026-12-22"), false);
+  assert.equal(isTaskOverdue({ ...pan, dueDate: "2026-12-23" }, "2026-12-22"), false);
+  assert.equal(isTaskOverdue({ ...pan, completed: true, dueDate: "2026-12-21" }, "2026-12-22"), false);
+  assert.equal(isTaskOverdue({ ...pan, dueDate: null }, "2026-12-22"), false);
 });
 
 test("filterTasks filtra por estado y prioridad", () => {

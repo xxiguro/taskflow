@@ -25,16 +25,16 @@ La IA puede dar instrucciones confusas o incorrectas. Aprendí que debo comproba
 
 ## Trabajo hecho por Claude
 
-El 22/12/2026, Claude (Opus 5.6) escribió el refactor de `tasks.js` y `script.js`, las pruebas, las prioridades, la búsqueda, la edición, la configuración MCP y la mayor parte de los documentos de esta carpeta. Todo ello necesita revisión humana antes de darse por terminado.
+El 22/12/2026, Claude (Opus 5.6) escribió el refactor de `tasks.js` y `script.js`, las pruebas, las prioridades, la búsqueda, la edición, la configuración MCP y la mayor parte de los documentos de esta carpeta. Cursor corrigió la pérdida de texto al editar y Copilot añadió la fecha límite.
 
 ## Documentos y estado
 
-| Documento | Hecho | Pendiente |
+| Documento | Hecho | Sin hacer |
 |---|---|---|
-| [comparativa.md](comparativa.md) | Prompts, ejercicios y respuestas de Claude a las pruebas 1 y 3 | Respuestas de ChatGPT, prueba 2 con Claude y conclusiones |
-| [flujo-trabajo.md](flujo-trabajo.md) | Proceso seguido en la primera parte | |
-| [cursor.md](cursor.md) | Atajos y prácticas | Hacer las prácticas y comparar con Copilot |
-| [mcp.md](mcp.md) | Configuración y consultas | Activarlo en Cursor y anotar respuestas |
-| [prompts.md](prompts.md) | Prompts con rol, few-shot y restricciones | Anotar resultados |
-| [experimentos.md](experimentos.md) | Problema y solución con IA | Solución sin IA y tiempos |
-| [reflexion.md](reflexion.md) | Borrador | Experiencia propia |
+| [comparativa.md](comparativa.md) | Tres pruebas con ChatGPT y Claude | |
+| [flujo-trabajo.md](flujo-trabajo.md) | Proceso seguido | |
+| [cursor.md](cursor.md) | Dos prácticas con Cursor y dos con Copilot | Edición inline en Cursor (se hizo en Copilot) |
+| [mcp.md](mcp.md) | Servidor de archivos y tres consultas en VS Code | Probarlo en Cursor |
+| [prompts.md](prompts.md) | Rol, few-shot, plan previo y cambio limitado | |
+| [experimentos.md](experimentos.md) | Solución con IA | Solución sin IA |
+| [reflexion.md](reflexion.md) | Beneficios, riesgos y reglas | |

@@ -209,6 +209,27 @@ select:focus-visible,
   background: #fef3c7;
 }
 
+.task-due-date {
+  flex: 0 0 auto;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.overdue-badge {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--color-peligro);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.task.overdue {
+  border-color: var(--color-peligro);
+  background: #fff7f7;
+}
+
 .edit-form {
   display: flex;
   flex: 1 1 auto;
