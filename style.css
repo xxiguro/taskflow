@@ -132,6 +132,16 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
+#form-message {
+  flex: 0 0 100%;
+  margin: 0;
+  color: var(--color-peligro);
+}
+
+#form-message:empty {
+  display: none;
+}
+
 #task-list {
   display: flex;
   flex-direction: column;
@@ -191,6 +201,14 @@ button:focus-visible,
 
 #filters button {
   flex: 1 1 auto;
+  border: 1px solid var(--color-primario);
+  color: var(--color-primario);
+  background: var(--color-superficie);
+}
+
+#filters button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--color-primario);
 }
 
 #stats p {

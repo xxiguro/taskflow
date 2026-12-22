@@ -16,6 +16,7 @@
 			<label for="task-input">Nueva tarea</label>
 			<input id="task-input" type="text" required>
 			<button type="submit">Añadir</button>
+			<p id="form-message" role="alert"></p>
 		</form>
 		<ul id="task-list"></ul>
 	<div id="filters">
@@ -34,9 +35,10 @@
 		<li class="task">
 			<input type="checkbox" class="task-check">
 			<span class="task-text"></span>
-			<button class="delete-btn" aria-label="Eliminar tarea">✕</button>
+			<button type="button" class="delete-btn" aria-label="Eliminar tarea">✕</button>
 		</li>
 	</template>
+	<script src="tasks.js"></script>
 	<script src="script.js"></script>
 </body>
 </html>
