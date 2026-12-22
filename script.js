@@ -45,10 +45,17 @@ function saveAndRender() {
 
 /** Pinta las tareas que cumplen los filtros activos. */
 function render() {
+  const currentEdit = list.querySelector(".edit-form");
+  const draft = currentEdit && currentEdit.closest(".task").dataset.id === editingId
+    ? {
+        text: currentEdit.querySelector(".edit-input").value,
+        priority: currentEdit.querySelector(".edit-priority").value,
+      }
+    : null;
   list.innerHTML = "";
   const visible = filterTasks(tasks, currentFilters);
   visible.forEach(task => {
-    list.appendChild(task.id === editingId ? createEditElement(task) : createTaskElement(task));
+    list.appendChild(task.id === editingId ? createEditElement(task, draft) : createTaskElement(task));
   });
   emptyMessage.hidden = visible.length > 0;
   emptyMessage.textContent = tasks.length === 0
@@ -82,14 +89,16 @@ function createTaskElement(task) {
 
 /**
  * Crea el formulario que sustituye a una tarea mientras se edita.
+ * Si hay un borrador de esa misma tarea, conserva el texto y la prioridad sin guardar.
  * @param {Task} task
+ * @param {{ text: string, priority: string }|null} [draft]
  * @returns {HTMLElement}
  */
-function createEditElement(task) {
+function createEditElement(task, draft) {
   const li = editTemplate.content.cloneNode(true).querySelector(".task");
   li.dataset.id = task.id;
-  li.querySelector(".edit-input").value = task.text;
-  li.querySelector(".edit-priority").value = task.priority;
+  li.querySelector(".edit-input").value = draft ? draft.text : task.text;
+  li.querySelector(".edit-priority").value = draft ? draft.priority : task.priority;
   return li;
 }
 
