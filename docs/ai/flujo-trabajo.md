@@ -22,4 +22,4 @@ Pedí que se revisara el contenido de `style.css`. Después comprobé el archivo
 
 ## Herramientas pendientes de probar
 
-Todavía no he probado Cursor ni Copilot ni configurado un servidor MCP. No los incluyo como parte de mi flujo realizado.
+Todavía no he probado Cursor, Copilot ni un servidor MCP. No los incluyo como parte de mi flujo realizado. Las prácticas están preparadas en [cursor.md](cursor.md) y [mcp.md](mcp.md).

@@ -22,3 +22,19 @@ No considero una respuesta de IA correcta solo por haber sido generada. Comprueb
 ## Limitaciones y aprendizajes
 
 La IA puede dar instrucciones confusas o incorrectas. Aprendí que debo comprobar los requisitos de la consigna uno por uno, probar los cambios y revisar cada función antes de darla por terminada.
+
+## Trabajo hecho por Claude
+
+El 22/12/2026, Claude (Opus 5.6) escribió el refactor de `tasks.js` y `script.js`, las pruebas, las prioridades, la búsqueda, la edición, la configuración MCP y la mayor parte de los documentos de esta carpeta. Todo ello necesita revisión humana antes de darse por terminado.
+
+## Documentos y estado
+
+| Documento | Hecho | Pendiente |
+|---|---|---|
+| [comparativa.md](comparativa.md) | Prompts, ejercicios y respuestas de Claude a las pruebas 1 y 3 | Respuestas de ChatGPT, prueba 2 con Claude y conclusiones |
+| [flujo-trabajo.md](flujo-trabajo.md) | Proceso seguido en la primera parte | |
+| [cursor.md](cursor.md) | Atajos y prácticas | Hacer las prácticas y comparar con Copilot |
+| [mcp.md](mcp.md) | Configuración y consultas | Activarlo en Cursor y anotar respuestas |
+| [prompts.md](prompts.md) | Prompts con rol, few-shot y restricciones | Anotar resultados |
+| [experimentos.md](experimentos.md) | Problema y solución con IA | Solución sin IA y tiempos |
+| [reflexion.md](reflexion.md) | Borrador | Experiencia propia |

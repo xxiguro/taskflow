@@ -1,5 +1,5 @@
 # TaskFlow
-Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarlas como completadas, eliminarlas y filtrar la lista. Los datos se guardan en el almacenamiento local del navegador.
+Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarlas como completadas, editarlas, eliminarlas, buscarlas y filtrar la lista. Los datos se guardan en el almacenamiento local del navegador.
 ## Enlaces
 - **Aplicación desplegada:** [Abrir TaskFlow](https://taskflow-xxiguro.vercel.app/)
 
@@ -7,16 +7,19 @@ Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarla
 - **Repositorio:** [github.com/xxiguro/taskflow](https://github.com/xxiguro/taskflow)
 > Si el repositorio continúa privado, solo podrán verlo las personas con acceso concedido.
 ## Funcionalidades
-- Añadir tareas.
+- Añadir tareas con prioridad alta, media o baja.
+- Editar el texto y la prioridad de una tarea.
+- Buscar tareas sin tener en cuenta tildes ni mayúsculas.
 - Marcar tareas como completadas y desmarcarlas.
 - Eliminar tareas.
-- Filtrar entre todas, pendientes y completadas.
+- Filtrar por estado y por prioridad.
+- Avisar si el texto está vacío, es demasiado largo o ya está pendiente.
 - Consultar estadísticas de tareas totales, completadas, pendientes y porcentaje de progreso.
 - Conservar las tareas al recargar la página mediante `localStorage`.
 - Diseño adaptable a pantallas pequeñas.
 ## Tecnologías
 - HTML5
-- CSS3 (Grid, variables CSS y media query)
+- CSS3 (Flexbox, variables CSS y media query)
 - JavaScript (DOM, eventos y `localStorage`)
 ## Ejecutar en local
 1. Clona el repositorio:
@@ -26,12 +29,21 @@ Aplicación web sencilla para organizar tareas. Permite añadir tareas, marcarla
 2. Abre la carpeta `taskflow`.
 3. Abre `index.html` en un navegador.
 No se necesita instalar dependencias ni ejecutar un servidor de desarrollo.
+## Pruebas
+Con Node.js 20 o posterior, desde la carpeta del proyecto:
+```bash
+node --test
+```
 ## Estructura del proyecto
 ```text
 taskflow/
 ├── index.html   # Estructura de la aplicación
 ├── style.css    # Estilos y adaptación responsive
-├── script.js    # Funcionalidad, filtros y persistencia
+├── script.js    # Interfaz, eventos y persistencia
+├── tasks.js     # Lógica: validación, filtros y estadísticas
+├── tests/       # Pruebas de tasks.js
+├── docs/ai/     # Uso de IA en el proyecto
+├── .cursor/     # Reglas y servidor MCP para Cursor
 └── README.md    # Información del proyecto
 ```
 ## Uso
