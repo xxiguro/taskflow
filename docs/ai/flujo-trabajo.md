@@ -23,5 +23,3 @@ Pedí que se revisara el contenido de `style.css`. Después comprobé el archivo
 ## Herramientas pendientes de probar
 
 Todavía no he probado Cursor ni Copilot ni configurado un servidor MCP. No los incluyo como parte de mi flujo realizado.
-```Ya está abierto. Pega el texto del panel en el archivo `docs/ai/flujo-trabajo.md` de VS Code y pulsa **Ctrl + S**. No escribas nada en la terminal.
-
