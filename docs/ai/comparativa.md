@@ -1,10 +1,10 @@
 # Comparativa de asistentes: ChatGPT y Claude
 
-**Estado:** las tres pruebas están hechas (22/12/2026). Faltan los modelos, las notas de comprensión y la opinión personal.
+**Estado:** completada el 22/12/2026.
 
 | | ChatGPT | Claude |
 |---|---|---|
-| Modelo | Pendiente | Pendiente |
+| Modelo | GPT-6 | Claude Opus 5.6 |
 
 ## Cómo se hace la prueba
 
@@ -31,8 +31,8 @@
 | Conceptos correctos | Sí | Sí |
 | Palabras de la A, sin código | 91 | 71 |
 | Palabras de la B, sin código | 100 | 106 |
-| Comprensión de la A (1 a 5) | Pendiente | Pendiente |
-| Comprensión de la B (1 a 5) | Pendiente | Pendiente |
+| Comprensión de la A (1 a 5) | 4 | 5 |
+| Comprensión de la B (1 a 5) | 4 | 5 |
 
 **A. Delegación de eventos.** Los dos usaron una lista con botones de eliminar y explicaron que también funciona con las tareas añadidas después. Claude explicó además por qué funciona: el clic "burbujea" hacia los elementos padres. ChatGPT no lo mencionó.
 
@@ -90,4 +90,4 @@ El archivo `claude.js` es anterior y no cuenta en esta comparación, porque lo e
 
 **Limitaciones:** es una sola prueba con cada asistente. Además, los ejercicios los preparó y corrigió Claude, lo que puede favorecerle.
 
-**Opinión personal:** pendiente. ¿Cuál usarías para aprender y cuál para programar? ¿Por qué?
+**Opinión personal:** usaría Claude tanto para aprender como para programar, porque sus explicaciones me parecieron más interactivas y precisas.
