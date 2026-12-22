@@ -1,6 +1,10 @@
 # Comparativa de asistentes: ChatGPT y Claude
 
-**Estado:** las respuestas de Claude están recogidas. Las de ChatGPT están pendientes.
+**Estado:** las tres pruebas están hechas (22/12/2026). Faltan los modelos, las notas de comprensión y la opinión personal.
+
+| | ChatGPT | Claude |
+|---|---|---|
+| Modelo | Pendiente | Pendiente |
 
 ## Cómo se hace la prueba
 
@@ -20,19 +24,19 @@
 
 **Prompt B:** "Explica qué es localStorage, qué límites tiene y qué no se debe guardar en él. Máximo 120 palabras."
 
-### Respuesta de Claude (Opus 5.6, 22/12/2026)
+### Resultado
 
-**A.** La delegación de eventos consiste en poner un solo `addEventListener` en el elemento padre, en vez de uno en cada hijo. Funciona porque los clics "suben" desde el elemento pulsado hasta sus padres. En una lista de tareas, el `<ul>` escucha los clics y `event.target` indica qué se ha pulsado. Si es un botón de eliminar, `closest(".task")` encuentra su tarea. La ventaja es que las tareas añadidas después funcionan sin registrar nada más.
-
-**B.** `localStorage` guarda pares de clave y valor en el navegador, y los datos siguen ahí al cerrarlo. Solo admite texto, por eso los objetos se convierten con `JSON.stringify` y se recuperan con `JSON.parse`. Suele tener un límite de unos 5 MB por sitio, no se comparte entre navegadores y la persona puede borrarlo. No debe guardar contraseñas ni tokens, porque cualquier script de la página puede leerlo.
-
-### Valoración
-
-| Criterio (1 a 5) | ChatGPT | Claude |
+| Criterio | ChatGPT | Claude |
 |---|---|---|
-| Es correcta | Pendiente | Pendiente |
-| Se entiende | Pendiente | Pendiente |
-| Respeta el límite de palabras | Pendiente | Pendiente |
+| Conceptos correctos | Sí | Sí |
+| Palabras de la A, sin código | 91 | 71 |
+| Palabras de la B, sin código | 100 | 106 |
+| Comprensión de la A (1 a 5) | Pendiente | Pendiente |
+| Comprensión de la B (1 a 5) | Pendiente | Pendiente |
+
+**A. Delegación de eventos.** Los dos usaron una lista con botones de eliminar y explicaron que también funciona con las tareas añadidas después. Claude explicó además por qué funciona: el clic "burbujea" hacia los elementos padres. ChatGPT no lo mencionó.
+
+**B. localStorage.** Los dos indicaron que solo guarda texto, que tiene unos 5 MB por origen y que no debe contener contraseñas ni tokens. Claude añadió una alternativa para las sesiones: cookies `HttpOnly`.
 
 ## Prueba 2: detectar errores
 
@@ -42,11 +46,12 @@ Hay 6 fallos, explicados en [soluciones.md](ejercicios/soluciones.md).
 
 | | ChatGPT | Claude |
 |---|---|---|
-| Modelo y fecha | Pendiente | Pendiente |
-| Fallos encontrados (de 6) | Pendiente | Pendiente |
-| Fallos inventados | Pendiente | Pendiente |
+| Fallos encontrados (de 6) | 5 | 6 |
+| Fallos inventados | 0 | 0 |
+| Explicaciones incorrectas | 1 | 0 |
 
-Claude también está pendiente aquí: este ejercicio lo escribió Claude, así que ya conocía los fallos. Hay que probarlo en un chat nuevo.
+- ChatGPT no avisó de que `sortByDate` modifica la lista recibida, y su corrección sigue haciéndolo.
+- ChatGPT dijo que `countPending` devuelve el total de tareas. En realidad devuelve 0, como muestra `demostrar-fallos.js`. Su corrección sí era buena.
 
 ## Prueba 3: generar funciones
 
@@ -59,22 +64,30 @@ Claude también está pendiente aquí: este ejercicio lo escribió Claude, así 
 >
 > Termina con `module.exports = { truncateText, groupByPriority };`
 
-Guarda la respuesta de ChatGPT en `ejercicios/respuestas/chatgpt.js` y compruébala:
+Las respuestas están en `ejercicios/respuestas/`. Para comprobarlas:
 
 ```bash
 node docs/ai/ejercicios/comprobar.js docs/ai/ejercicios/respuestas/chatgpt.js
+node docs/ai/ejercicios/comprobar.js docs/ai/ejercicios/respuestas/claude-chat-nuevo.js
 ```
 
-| | ChatGPT | Claude (Opus 5.6) |
+| | ChatGPT | Claude |
 |---|---|---|
-| Comprobaciones superadas (de 7) | Pendiente | 7 |
+| Comprobaciones superadas (de 7) | 7 | 7 |
+| `truncateText("Comprar pan integral", 12)` | `Comprar…` | `Comprar pan…` |
+| Prioridad desconocida `"constructor"` | Error | Cuenta como "medium" |
 
-Claude también escribió las comprobaciones, así que su resultado tiene ventaja. Para una comparación justa, repite el prompt con Claude en un chat nuevo.
+Las dos últimas filas son casos límite probados después. En el primero, ChatGPT recorta de más, porque `Comprar pan…` mide justo 12 caracteres.
+
+El archivo `claude.js` es anterior y no cuenta en esta comparación, porque lo escribió el mismo Claude que preparó las comprobaciones.
 
 ## Conclusiones
 
-Pendiente. Preguntas para redactarlas:
+- Los dos asistentes explicaron bien los conceptos y generaron código que superó las comprobaciones a la primera.
+- En esta prueba, Claude fue más preciso al detectar errores y en los casos límite.
+- Una corrección buena puede venir con una explicación equivocada, como pasó con `countPending`. Hay que comprobar las dos cosas.
+- Superar las comprobaciones no garantiza que el código sea perfecto: los dos casos límite aparecieron después.
 
-- ¿Qué asistente encontró más fallos y cuál inventó alguno?
-- ¿Qué código pasó las comprobaciones a la primera?
-- ¿Cuál usarías para aprender y cuál para programar? ¿Por qué?
+**Limitaciones:** es una sola prueba con cada asistente. Además, los ejercicios los preparó y corrigió Claude, lo que puede favorecerle.
+
+**Opinión personal:** pendiente. ¿Cuál usarías para aprender y cuál para programar? ¿Por qué?
